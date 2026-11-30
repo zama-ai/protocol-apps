@@ -18,7 +18,7 @@ library ZamaConfig {
      * @notice Returns the Zama coprocessor config for the current chain, routed by `block.chainid`.
      * @dev    Supports all networks where the Zama protocol is deployed: Ethereum mainnet (chainId = 1),
      *         Polygon mainnet (chainId = 137), Sepolia (chainId = 11155111), Polygon Amoy (chainId = 80002),
-     *         and the local Hardhat/Anvil network (chainId = 31337).
+     *         BNB Testnet (chainId = 97), and the local Hardhat/Anvil network (chainId = 31337).
      *         Reverts with {ZamaProtocolUnsupported} on any other chain.
      */
     function getCoprocessorConfig() internal view returns (CoprocessorConfig memory config) {
@@ -30,6 +30,8 @@ library ZamaConfig {
             config = _getSepoliaConfig();
         } else if (block.chainid == 80002) {
             config = _getPolygonAmoyConfig();
+        } else if (block.chainid == 97) {
+            config = _getBnbTestnetConfig();
         } else if (block.chainid == 31337) {
             config = _getLocalConfig();
         } else {
@@ -64,7 +66,7 @@ library ZamaConfig {
     function getConfidentialProtocolId() internal view returns (uint256) {
         if (block.chainid == 1 || block.chainid == 137) {
             return _getZamaMainnetProtocolId();
-        } else if (block.chainid == 11155111 || block.chainid == 80002) {
+        } else if (block.chainid == 11155111 || block.chainid == 80002 || block.chainid == 97) {
             return _getZamaTestnetProtocolId();
         } else if (block.chainid == 31337) {
             return _getLocalProtocolId();
@@ -87,7 +89,7 @@ library ZamaConfig {
         });
     }
 
-    /// @dev chainid == 11155111 or chainid == 80002
+    /// @dev chainid == 11155111, chainid == 80002 or chainid == 97
     function _getZamaTestnetProtocolId() private pure returns (uint256) {
         // Zama Testnet protocol id is '10000 + Zama Mainnet protocol id'
         return 10001;
@@ -117,6 +119,15 @@ library ZamaConfig {
             ACLAddress: 0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985,
             CoprocessorAddress: 0x89420269f61e4db00545cd99da0aEcA7fF0912f9,
             KMSVerifierAddress: 0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041
+        });
+    }
+
+    /// @dev chainid == 97
+    function _getBnbTestnetConfig() private pure returns (CoprocessorConfig memory) {
+        return CoprocessorConfig({
+            ACLAddress: 0x9Adac873Ae2f737AF011f0778305Cff0B220ac36,
+            CoprocessorAddress: 0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08,
+            KMSVerifierAddress: 0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB
         });
     }
 
@@ -176,7 +187,8 @@ abstract contract ZamaPolygonConfig {
  *          `block.chainid` at construction time, so a single implementation can be deployed on the
  *          Ethereum (mainnet) network (chainId = 1), the Polygon mainnet network (chainId = 137),
  *          the Sepolia (testnet) network (chainId = 11155111), the Polygon Amoy (testnet) network
- *          (chainId = 80002), or a local network (chainId = 31337).
+ *          (chainId = 80002), the BNB Testnet network (chainId = 97), or a local network
+ *          (chainId = 31337).
  *          Other providers may offer similar contracts deployed at different addresses.
  *          If you wish to use them, you should rely on the instructions from these providers.
  */
