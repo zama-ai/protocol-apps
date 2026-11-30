@@ -1,11 +1,11 @@
-# v3.0.0
+# v3.1.0
 
-Moves the wrapper and registry sources to one Foundry project each, unchanged.
+Adds ConfidentialHooklessWrapper and ConfidentialOAVWrapper.
 
 The sources of the contracts deployed from this release, one Foundry project per component; each
 project's README says how to rebuild it.
 
 | Component | Contracts |
 | --- | --- |
-| [`wrapper/`](wrapper/README.md) | `ConfidentialWrapper` |
+| [`wrapper/`](wrapper/README.md) | `ConfidentialHooklessWrapper`, `ConfidentialOAVWrapper`, `ConfidentialWrapper` |
 | [`registry/`](registry/README.md) | `ConfidentialTokenWrappersRegistry` |
