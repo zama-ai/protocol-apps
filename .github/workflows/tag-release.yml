@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # Required to create the tag
+      contents: read
     env:
       BRANCH: ${{ github.event.pull_request.head.ref }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -39,7 +39,7 @@ jobs:
 
       - name: Tag the merge commit
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ZAMA_BOT_TAG_TOKEN }}
         run: |
           set -euo pipefail
           VERSION="${BRANCH#publish/}"
