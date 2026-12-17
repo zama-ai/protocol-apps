@@ -48,25 +48,22 @@ The Zama Confidential Blockchain Protocol enables confidential smart contracts o
 
 ### Project scope
 
-Protocol Apps encompasses the full stack required to bring confidential blockchain applications to users:
-- Smart Contracts: Solidity contracts leveraging the Zama Confidential Blockchain Protocol. See [contracts](./contracts) directory.
-- Backend Services: Off-chain APIs and integrations with the frontend applications
+This repository holds the sources of the confidential token contracts deployed from each release, one Foundry project per component. See the [contracts](./contracts) directory.
 
 <br></br>
 
 ### Key components
 
-The applications and services in this repository include:
+The contracts in this repository are:
 
-- **Confidential Wrappers**: Wrap ERC20 tokens for encrypted transfers
-- **Non-confidential Staking**: Delegate assets on operators to help secure the Zama Protocol and earn rewards
-- **ZAMA ERC20 Token**: The Zama ERC20 cross-chain token used to pay input proof and decryption requests in the Zama Protocol.
-- **Governance**: The governance cross-chain contracts to manage the Zama Protocol.
+- **Confidential Wrappers**: Wrap ERC20 tokens into confidential ERC-7984 tokens for encrypted transfers. See [contracts/wrapper](./contracts/wrapper).
+- **Wrappers Registry**: The onchain directory that maps each ERC20 token to its verified confidential wrapper. See [contracts/registry](./contracts/registry).
+
 
 <br></br>
 ## Resources
-- [Documentation](https://docs.zama.ai/protocol) — Official documentation of the Zama Confidential Blockchain Protocol.
-- [FHEVM Repository](https://github.com/zama-ai/fhevm) — Open-source code for FHEVM.
+- [Documentation](https://docs.zama.org/protocol) — Official documentation of the Zama Confidential Blockchain Protocol, including the confidential wrappers, the wrappers registry, the ZAMA token, staking and governance.
+- [Zama Protocol Repository](https://github.com/zama-ai/zama-protocol) — Open-source code for the Zama Protocol.
 
 
 <p align="right">
