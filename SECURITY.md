@@ -1,12 +1,18 @@
 # Security
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you find a security related bug in fhevm projects, we kindly ask you for responsible disclosure and for giving us
-appropriate time to react, analyze and develop a fix to mitigate the found security vulnerability.
+### Bug bounty (Immunefi)
 
-To report the vulnerability, please open a draft
-[GitHub security advisory report](https://github.com/zama-ai/fhevm/security/advisories/new)
+Zama runs a bug bounty on Immunefi for some of its smart contracts, listed in the program's scope table: https://immunefi.com/bug-bounty/zama/information/
+
+> **Smart contract vulnerabilities covered by the bounty can be considered for a reward only if they are reported through Immunefi.** A report sent through any other channel (email, GitHub Security Advisories, GitHub issues) is not eligible for a reward, even if the vulnerability is valid and in the Immunefi scope.
+
+Reporting through Immunefi does not guarantee a reward: eligibility and amounts are determined under the Immunefi program's terms.
+
+### Everything else
+
+For any other vulnerability, follow the [Zama Vulnerability Disclosure Policy](https://www.zama.org/security). It describes how to report, what is in scope and what is expected of researchers.
 
 ## Development setup
 
